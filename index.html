@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Derecho · UPB</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f6f4;
+    --surface2: #f0ede8;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --gold: #a07830;
+    --gold-light: #7a5c20;
+    --text: #1a1814;
+    --text2: #6b6456;
+    --text3: #a09888;
+    --green: #1a7a4a;
+    --green-bg: rgba(26,122,74,0.08);
+    --blue: #2a6aaa;
+    --blue-bg: rgba(42,106,170,0.08);
+    --amber: #9a6020;
+    --amber-bg: rgba(154,96,32,0.08);
+    --rose: #9a3a50;
+    --rose-bg: rgba(154,58,80,0.08);
+    --teal: #1a7a82;
+    --teal-bg: rgba(26,122,130,0.08);
+    --lavender: #5a4aaa;
+    --lavender-bg: rgba(90,74,170,0.08);
+    --sage: #3a7a52;
+    --sage-bg: rgba(58,122,82,0.08);
+    --muted: #7a7268;
+    --muted-bg: rgba(122,114,104,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+
+
+  .wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--text2);
+    font-weight: 300;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    font-weight: 600;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* Alert */
+  .alert {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #c9a84c;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* Semester blocks */
+  .sem-block {
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .sem-block:hover { border-color: var(--border2); }
+
+  .sem-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    cursor: pointer;
+    background: var(--surface);
+    user-select: none;
+    transition: background 0.15s;
+    gap: 12px;
+  }
+
+  .sem-header:hover { background: var(--surface2); }
+
+  .sem-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sem-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .circle-now  { background: var(--gold); color: #fff; }
+  .circle-next { background: var(--green); color: #fff; }
+  .circle-c6   { background: #c46b7a; color: #fff; }
+  .circle-c7   { background: #2a6aaa; color: #fff; }
+  .circle-c8   { background: #1a7a82; color: #fff; }
+  .circle-c9   { background: #3a7a52; color: #fff; }
+  .circle-last { background: var(--lavender); color: #fff; }
+
+  .sem-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .sem-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .sem-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .cr-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .cr-18 { background: var(--green-bg); color: var(--green); border: 1px solid rgba(76,175,126,0.2); }
+  .cr-17 { background: var(--blue-bg);  color: var(--blue);  border: 1px solid rgba(91,155,213,0.2); }
+  .cr-16 { background: var(--blue-bg);  color: var(--blue);  border: 1px solid rgba(91,155,213,0.2); }
+  .cr-10 { background: var(--muted-bg); color: var(--muted); border: 1px solid rgba(107,103,96,0.2); }
+
+  .chevron {
+    color: var(--text3);
+    font-size: 14px;
+    transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+    line-height: 1;
+  }
+
+  .chevron.open { transform: rotate(90deg); }
+
+  /* Body */
+  .sem-body {
+    display: none;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .sem-body.open { display: block; }
+
+  .course-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    transition: background 0.1s;
+  }
+
+  .course-row:hover { background: rgba(0,0,0,0.02); }
+  .course-row:last-of-type { border-bottom: none; }
+
+  .badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    min-width: 42px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .b3  { background: var(--lavender-bg); color: var(--lavender); border: 1px solid rgba(139,126,200,0.2); }
+  .b4  { background: var(--green-bg);    color: var(--green);    border: 1px solid rgba(76,175,126,0.2); }
+  .b5  { background: var(--amber-bg);    color: var(--amber);    border: 1px solid rgba(212,148,74,0.2); }
+  .b6  { background: var(--rose-bg);     color: var(--rose);     border: 1px solid rgba(196,107,122,0.2); }
+  .b7  { background: var(--blue-bg);     color: var(--blue);     border: 1px solid rgba(91,155,213,0.2); }
+  .b8  { background: var(--teal-bg);     color: var(--teal);     border: 1px solid rgba(74,171,176,0.2); }
+  .b9  { background: var(--sage-bg);     color: var(--sage);     border: 1px solid rgba(122,173,140,0.2); }
+  .b10 { background: var(--muted-bg);    color: var(--muted);    border: 1px solid rgba(107,103,96,0.2); }
+
+  .cname {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .nrc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .cr-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* Progress bar */
+  .prog-wrap {
+    padding: 10px 18px 12px;
+    border-top: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .prog-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    height: 3px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 3px;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* Legend */
+  .legend {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .legend-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    margin-bottom: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .nrc { display: none; }
+    .wrapper { padding: 32px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="header-eyebrow">UPB Medellín · Plan 201610</div>
+    <h1>Plan de Derecho</h1>
+
+  </div>
+
+
+
+
+
+  <!-- SEM 1 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s1','ch1')">
+      <div class="sem-left">
+        <div class="sem-circle circle-now">4</div>
+        <div>
+          <div class="sem-title">Cuarto semestre</div>
+          <div class="sem-period">2026-20 · próximo a matricular</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-18">18 cr</span>
+        <span class="chevron open" id="ch1">›</span>
+      </div>
+    </div>
+    <div class="sem-body open" id="s1">
+      <div class="course-row"><span class="badge b3">3er</span><span class="cname">Filosofía del Derecho</span><span class="nrc">55590019</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b3">3er</span><span class="cname">Penal General I</span><span class="nrc">55590028</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b3">3er</span><span class="cname">Teoría General del Proceso I</span><span class="nrc">55590031</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Análisis Económico del Derecho</span><span class="nrc">55590030</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Constitucional Colombiano II</span><span class="nrc">55590039</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Teoría del Negocio Jurídico</span><span class="nrc">55590044</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Ética Profesional</span><span class="nrc">55500010</span><span class="cr-num">1 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Comercial General</span><span class="nrc">55590050</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Métodos Alternativos de Solución</span><span class="nrc">55590056</span><span class="cr-num">1 cr</span></div>
+      <div class="course-row"><span class="badge b9">9no</span><span class="cname">Derecho Canónico</span><span class="nrc">55590165</span><span class="cr-num">2 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--gold)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 2 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s2','ch2')">
+      <div class="sem-left">
+        <div class="sem-circle circle-next">5</div>
+        <div>
+          <div class="sem-title">Quinto semestre</div>
+          <div class="sem-period">2027-10</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-17">17 cr</span>
+        <span class="chevron" id="ch2">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s2">
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Hermenéutica y Argumentación Jurídica</span><span class="nrc">55590034</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Penal General II</span><span class="nrc">55590036</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Teoría General del Proceso II</span><span class="nrc">55590037</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Teoría General de la Prueba</span><span class="nrc">55590038</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b4">4to</span><span class="cname">Sociología Jurídica</span><span class="nrc">55590033</span><span class="cr-num">1 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Obligaciones</span><span class="nrc">55590049</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Administrativo General I</span><span class="nrc">55590020</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Laboral General e Individual</span><span class="nrc">55590048</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Seminario de Investigación I</span><span class="nrc">55590061</span><span class="cr-num">1 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:94%;background:var(--green)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 3 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s3','ch3')">
+      <div class="sem-left">
+        <div class="sem-circle circle-c6">6</div>
+        <div>
+          <div class="sem-title">Sexto semestre</div>
+          <div class="sem-period">2027-20</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-18">18 cr</span>
+        <span class="chevron" id="ch3">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s3">
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Penal Especial I</span><span class="nrc">55590046</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Procedimiento Penal</span><span class="nrc">55590047</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b5">5to</span><span class="cname">Proc. Civil y Laboral General</span><span class="nrc">55590045</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Penal Especial II</span><span class="nrc">55590051</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Contratos I</span><span class="nrc">55590053</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Internacional Público</span><span class="nrc">55590054</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b9">9no</span><span class="cname">Seminario de Investigación II</span><span class="nrc">55590062</span><span class="cr-num">1 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--text3)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 4 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s4','ch4')">
+      <div class="sem-left">
+        <div class="sem-circle circle-c7">7</div>
+        <div>
+          <div class="sem-title">Séptimo semestre</div>
+          <div class="sem-period">2028-10</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-18">18 cr</span>
+        <span class="chevron" id="ch4">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s4">
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Proc. Civil y Laboral Especial</span><span class="nrc">55590055</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Administrativo General II</span><span class="nrc">55590057</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b6">6to</span><span class="cname">Laboral Colectivo</span><span class="nrc">55590058</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Contratos II</span><span class="nrc">55590072</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Seguridad Social</span><span class="nrc">55590076</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Sociedades</span><span class="nrc">55590077</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Teoría del Derecho</span><span class="nrc">55590063</span><span class="cr-num">2 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--text3)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 5 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s5','ch5')">
+      <div class="sem-left">
+        <div class="sem-circle circle-c8">8</div>
+        <div>
+          <div class="sem-title">Octavo semestre</div>
+          <div class="sem-period">2028-20</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-18">18 cr</span>
+        <span class="chevron" id="ch5">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s5">
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Derecho Administrativo Especial</span><span class="nrc">55590073</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Derechos Humanos</span><span class="nrc">55590074</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b7">7mo</span><span class="cname">Probatorio Penal</span><span class="nrc">55590075</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Sucesiones</span><span class="nrc">55590143</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Responsabilidad Civil y del Estado</span><span class="nrc">55590146</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Tecnología y Derecho</span><span class="nrc">55590370</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Títulos Valores</span><span class="nrc">55590142</span><span class="cr-num">2 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--text3)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 6 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s6','ch6')">
+      <div class="sem-left">
+        <div class="sem-circle circle-c9">9</div>
+        <div>
+          <div class="sem-title">Noveno semestre</div>
+          <div class="sem-period">2029-10</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-16">16 cr</span>
+        <span class="chevron" id="ch6">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s6">
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Proc. y Contencioso Administrativo</span><span class="nrc">55590141</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Derecho Penal y Resp. Médica</span><span class="nrc">55590066</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Estado y Tributos</span><span class="nrc">55590118</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b8">8vo</span><span class="cname">Internacional Privado</span><span class="nrc">55590023</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b9">9no</span><span class="cname">Contratos Mercantiles</span><span class="nrc">55590163</span><span class="cr-num">3 cr</span></div>
+      <div class="course-row"><span class="badge b9">9no</span><span class="cname">Consultorio Jurídico I</span><span class="nrc">55590164</span><span class="cr-num">2 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:89%;background:var(--text3)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- SEM 7 -->
+  <div class="sem-block">
+    <div class="sem-header" onclick="toggle('s7','ch7')">
+      <div class="sem-left">
+        <div class="sem-circle circle-last">10</div>
+        <div>
+          <div class="sem-title">Décimo semestre 🎓</div>
+          <div class="sem-period">2029-20</div>
+        </div>
+      </div>
+      <div class="sem-right">
+        <span class="cr-badge cr-10">10 cr</span>
+        <span class="chevron" id="ch7">›</span>
+      </div>
+    </div>
+    <div class="sem-body" id="s7">
+      <div class="course-row"><span class="badge b10">10mo</span><span class="cname">Consultorio Jurídico II</span><span class="nrc">55590166</span><span class="cr-num">2 cr</span></div>
+      <div class="course-row"><span class="badge b10">10mo</span><span class="cname">Práctica</span><span class="nrc">55590197</span><span class="cr-num">8 cr</span></div>
+      <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:56%;background:var(--lavender)"></div></div></div>
+    </div>
+  </div>
+
+
+
+  <div class="footer">
+    Derecho UPB Medellín · Plan 201610 · Generado 2026
+  </div>
+
+</div>
+
+<script>
+  function toggle(id, chId) {
+    const body = document.getElementById(id);
+    const ch = document.getElementById(chId);
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    ch.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
